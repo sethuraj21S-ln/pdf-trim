@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Page Trimmer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>PDF Page Trimmer</h1>
+      <p>Trim pages from a PDF, optionally arrange them in 2 columns, and download.</p>
+    </header>
+
+    <section class="card" aria-label="PDF trimmer controls">
+      <!-- 1. File upload -->
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload a PDF file">
+        <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 12 15 15" />
+          </svg>
+        </div>
+        <p class="drop-title">Drop your PDF here or <span class="link-text">browse</span></p>
+        <p class="drop-subtitle">Processed privately in your browser — nothing is uploaded.</p>
+      </div>
+
+      <!-- Loaded file info -->
+      <div id="fileInfo" class="file-info hidden">
+        <div class="file-meta">
+          <span class="file-badge" aria-hidden="true">PDF</span>
+          <div class="file-details">
+            <span id="fileName" class="file-name">document.pdf</span>
+            <span id="fileStats" class="file-stats">0 pages</span>
+          </div>
+        </div>
+        <button id="changeFileBtn" type="button" class="text-btn">Change</button>
+      </div>
+
+      <!-- 2. Controls (shown after a PDF is loaded) -->
+      <div id="controls" class="controls hidden">
+        <div class="range-grid">
+          <div class="field">
+            <label for="startPage">Start page</label>
+            <input id="startPage" type="number" min="1" step="1" inputmode="numeric" value="1" />
+          </div>
+          <div class="field">
+            <label for="endPage">End page</label>
+            <input id="endPage" type="number" min="1" step="1" inputmode="numeric" value="1" />
+          </div>
+        </div>
+
+        <!-- 3. Two-column toggle button -->
+        <div class="option-row">
+          <button
+            id="twoColBtn"
+            type="button"
+            class="toggle-btn"
+            aria-pressed="false"
+          >
+            <span class="toggle-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 20" width="28" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="1" y="1" width="26" height="18" rx="2" />
+                <line x1="14" y1="3" x2="14" y2="17" stroke-dasharray="2 2" />
+              </svg>
+            </span>
+            <span class="toggle-text">
+              <strong id="twoColLabel">Convert to 2 Columns</strong>
+              <small id="twoColHint">Off — download 1 page per sheet</small>
+            </span>
+            <span id="twoColBadge" class="toggle-badge">OFF</span>
+          </button>
+        </div>
+
+        <p id="summary" class="summary" aria-live="polite"></p>
+
+        <!-- 4. Preview & Download actions -->
+        <div class="action-row">
+          <button id="previewBtn" type="button" class="preview-btn">
+            Preview
+          </button>
+          <button id="downloadBtn" type="button" class="download-btn">
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <p id="statusMsg" class="status hidden" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div id="previewBackdrop" class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <h2 id="previewTitle">PDF Preview</h2>
+          <p id="previewMeta" class="modal-meta"></p>
+        </div>
+        <div class="modal-header-actions">
+          <a id="openTabLink" class="text-btn" href="#" target="_blank" rel="noopener">Open in tab</a>
+          <button id="closePreviewBtn" type="button" class="icon-close-btn" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="previewFrame" class="preview-frame" title="Trimmed PDF preview"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button id="modalCloseBtn" type="button" class="preview-btn">Close</button>
+        <button id="modalDownloadBtn" type="button" class="download-btn">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
